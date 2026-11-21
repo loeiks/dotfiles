@@ -28,3 +28,5 @@ if [[ $CURRENT_OS == wsl ]]; then
   alias see='explorer.exe'
   alias clip='clip.exe'
 fi
+
+alias ta='tmux a'
