@@ -37,3 +37,7 @@ if [[ $CURRENT_OS == darwin ]]; then
   fi
 fi
 # End Nix
+
+# Blocking Theo so he doesn't sell my metadata xd
+export T3CODE_TELEMETRY_ENABLED=false
+export T3CODE_OTEL_SDK_DISABLED=true
