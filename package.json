@@ -9,7 +9,8 @@
     "switch:loeiks": "nix run home-manager -- switch --flake .#loeiks",
     "switch:loeiks-m": "nix run home-manager -- switch --flake .#loeiks-m",
     "manager": "bun --bun run main.js",
-    "update": "scripts/install-bun-globals.sh",
-    "update:muse": "scripts/update-muse.sh"
+    "update": "bun run update:globals && bun run update:pkgs",
+    "update:globals": "scripts/install-bun-globals.sh",
+    "update:pkgs": "bun scripts/update-pkgs.js"
   }
 }

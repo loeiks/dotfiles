@@ -24,11 +24,14 @@
       inherit system;
       config.allowUnfreePredicate =
       pkg:
-      builtins.elem (nixpkgs.lib.getName pkg) [
-        "claude-code"
-        "ookla-speedtest"
-        "muse"
-      ];
+      builtins.elem (nixpkgs.lib.getName pkg) (
+        [
+          "claude-code"
+          "ookla-speedtest"
+        ]
+        # Every local package in pkgs/<pname>/ (vendor binaries, all unfree).
+        ++ builtins.attrNames (nixpkgs.lib.filterAttrs (_: t: t == "directory") (builtins.readDir ./pkgs))
+      );
     };
     modules = [ ./profiles/loeiks.nix ];
   };
