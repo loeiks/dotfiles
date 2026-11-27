@@ -29,4 +29,4 @@ Then you can use `bun run manager` to run selected actions manually.
 
 ---
 
-Any config change should be made within this repo via `Nix`. Re-apply later with `nix run home-manager -- switch --flake .#loeiks` (`.#loeiks-m` on macOS).
+Any config change should be made within this repo via `Nix`. Re-apply later with `hmswitch` (or `bun run switch`): it applies the flake for this OS, then updates Bun globals and the pinned tools in `pkgs/`.

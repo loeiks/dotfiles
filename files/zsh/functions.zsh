@@ -24,17 +24,9 @@ dwnv() {
     $1
 }
 
+# Apply the Nix config, then update Bun globals and pinned tools (pkgs/).
 hmswitch() {
-  local orig_dir
-  orig_dir="$(pwd)"
-
-  cd "$HOME/dotfiles"
-
-  [[ $CURRENT_OS == wsl ]] && bun run switch:loeiks
-  [[ $CURRENT_OS == linux ]] && bun run switch:loeiks
-  [[ $CURRENT_OS == darwin ]] && bun run switch:loeiks-m
-
-  cd "$orig_dir"
+  bash "$HOME/dotfiles/scripts/switch.sh" --update
 }
 
 portskills() {
