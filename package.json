@@ -7,8 +7,6 @@
   },
   "scripts": {
     "switch": "scripts/switch.sh --update",
-    "switch:loeiks": "nix run home-manager -- switch --flake .#loeiks",
-    "switch:loeiks-m": "nix run home-manager -- switch --flake .#loeiks-m",
     "manager": "bun --bun run main.js",
     "update": "bun run update:globals && bun run update:pkgs",
     "update:globals": "scripts/install-bun-globals.sh",
