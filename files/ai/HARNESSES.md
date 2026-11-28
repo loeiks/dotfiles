@@ -90,8 +90,11 @@ Translate each entry to the target harness's native MCP schema when applying.
 
 ## Antigravity
 
-- **Global MCPs (standalone CLI):** `~/.gemini/config/mcp_config.json` (`mcpServers`)
-- **Settings (standalone CLI):** `~/.gemini/config/config.json`, `~/.gemini/antigravity-cli/settings.json`
+- **Global MCPs:** `~/.gemini/config/mcp_config.json` (`mcpServers` only)
+- **Settings:** `~/.gemini/config/config.json`, `~/.gemini/antigravity-cli/settings.json`
+- **T3 Code:** also apply `mcp_config.json` and `config.json` to every `~/.t3/userdata/providers/antigravity/*/config/` profile (isolated `GEMINI_HOME`).
+
+`~/.gemini/config/config.json`:
 
 ```json
 {

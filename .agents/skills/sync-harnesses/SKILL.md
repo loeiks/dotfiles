@@ -15,7 +15,15 @@ Only manage **global** settings and **global** MCP servers. Ignore project-scope
 | --- | --- | --- | --- |
 | **Claude Code** | `~/.claude/settings.json` (settings)<br>`~/.claude.json` (`mcpServers`) | `%USERPROFILE%\.claude\settings.json`<br>`%USERPROFILE%\.claude.json` | In `~/.claude.json`, only touch top-level `mcpServers`. Never touch `projects`, auth, or other state. |
 | **OpenCode** | `~/.config/opencode/opencode.jsonc` (core & MCPs)<br>`~/.config/opencode/cli.json` (CLI/TUI settings) | `%USERPROFILE%\.config\opencode\opencode.jsonc`<br>`%USERPROFILE%\.config\opencode\cli.json` | Schemas: `https://opencode.ai/config.json` and `https://opencode.ai/v2/cli.json`. Ignore `~/.local/state/opencode/` (recent models, prompt history, tabs). |
-| **Antigravity** | `~/.gemini/config/mcp_config.json` (`mcpServers`)<br>`~/.gemini/config/config.json`<br>`~/.gemini/antigravity-cli/settings.json` | `%USERPROFILE%\.gemini\config\mcp_config.json`<br>`%USERPROFILE%\.gemini\config\config.json`<br>`%USERPROFILE%\.gemini\antigravity-cli\settings.json` | Standalone CLI paths. T3 Code isolates Antigravity's `GEMINI_HOME` under `~/.t3/userdata/providers/antigravity/<hash>/`; do not touch T3's isolated profile unless explicitly asked. |
+| **Antigravity** | `~/.gemini/config/mcp_config.json` (`mcpServers`)<br>`~/.gemini/config/config.json`<br>`~/.gemini/antigravity-cli/settings.json`<br>**T3 Code profiles:** `~/.t3/userdata/providers/antigravity/*/config/mcp_config.json` & `config/config.json` | `%USERPROFILE%\.gemini\config\mcp_config.json`<br>`%USERPROFILE%\.gemini\config\config.json`<br>`%USERPROFILE%\.gemini\antigravity-cli\settings.json`<br>**T3 Code profiles:** `%USERPROFILE%\.t3\userdata\providers\antigravity\*\config\` | T3 Code runs Antigravity with an isolated `GEMINI_HOME` (one `<hash>` dir per profile), so it never reads `~/.gemini`. Treat every T3 profile's `config/` dir as another Antigravity global config: sync `mcp_config.json` and `config.json` there too. Never touch auth/state in T3 profiles (`config/.migrated`, `antigravity-acp/`, `t3-runtime-modes.json`). Antigravity uses `~/.gemini/antigravity-cli/settings.json`, **not** the Gemini CLI's `~/.gemini/settings.json`. |
+
+## Official Documentation
+
+Check the official docs whenever you're unsure about a file path, schema, or field name. Don't guess.
+
+- **Claude Code:** MCP: `https://code.claude.com/docs/en/mcp` · Settings: `https://code.claude.com/docs/en/settings`
+- **OpenCode:** MCP: `https://opencode.ai/docs/mcp-servers/` · Config: `https://opencode.ai/docs/config/` · Schemas: `https://opencode.ai/config.json`, `https://opencode.ai/v2/cli.json`
+- **Antigravity:** MCP: `https://antigravity.google/docs/mcp.md` · Plugins: `https://antigravity.google/docs/plugins` · Permissions: `https://antigravity.google/docs/permissions`
 
 ## Documentation Format (`files/ai/HARNESSES.md`)
 
@@ -33,7 +41,7 @@ Every server under **Global MCP Servers** in `HARNESSES.md` applies to **all** i
 
 - **OpenCode (`mcp.servers.<name>`):** local servers use `"type": "local"`, `"command": [cmd, ...args]`, and `"environment"` (not `"env"`); remote servers use `"type": "remote"` and `"url"`. Refer to `https://opencode.ai/config.json` if unsure.
 - **Claude Code (`~/.claude.json` -> `mcpServers.<name>`):** local servers use `"type": "stdio"`, `"command"`, `"args"`, `"env"`; remote servers use `"type": "http"` (or `"sse"`) and `"url"`.
-- **Antigravity (`~/.gemini/config/mcp_config.json` -> `mcpServers.<name>`):** standard `"command"`, `"args"`, `"env"` (or `"url"` / `"serverUrl"` for remote).
+- **Antigravity (`mcp_config.json` -> `mcpServers.<name>`, in `~/.gemini/config/` and every T3 profile's `config/`):** local servers use `"command"` (absolute path; expand `~`), `"args"`, `"env"`, optional `"cwd"`; remote servers use `"serverUrl"` (Streamable HTTP only, no SSE/`httpUrl`) plus optional `"headers"`. `mcp_config.json` must contain **only** `mcpServers`. Put other settings (e.g. `plugins`) in `config.json`. An empty or invalid `mcp_config.json` silently loads no servers, so always write a valid JSON object.
 
 ## Rules
 
@@ -51,8 +59,10 @@ Every server under **Global MCP Servers** in `HARNESSES.md` applies to **all** i
 2. Detect the current OS and home directory.
 3. For each installed harness:
    - Sync its global MCP map to match **Global MCP Servers** exactly (add missing, update changed, remove global MCPs not listed in `HARNESSES.md`).
-   - Apply all documented settings for that harness, overriding conflicting values while preserving unrelated keys.
-4. Note any missing local binary/prerequisite referenced by an MCP (e.g. `~/.bun/bin/browse`) and summarize what changed.
+   - Apply all documented settings for that harness, overriding conflicting values while preserving unrelated keys. Write each JSON block only to the file named in the label above it in `HARNESSES.md`.
+   - **Antigravity:** do this for the standalone `~/.gemini/config/` **and** every `~/.t3/userdata/providers/antigravity/*/config/` profile that exists. Create a missing or empty `mcp_config.json`. In existing `config.json` files, merge keys and keep `auth`.
+4. Re-read every file you edited and confirm it parses as JSON/JSONC and contains the expected MCP entries.
+5. Note any missing local binary/prerequisite referenced by an MCP (e.g. `~/.bun/bin/browse`) and summarize what changed.
 
 ### `pull` (harnesses -> repo)
 
@@ -67,7 +77,7 @@ Every server under **Global MCP Servers** in `HARNESSES.md` applies to **all** i
 ### `check` (dry-run / read-only)
 
 1. Read `files/ai/HARNESSES.md` and the local global config files for each installed harness.
-2. Compare documented global MCPs and settings against local configs (accounting for OS home-path expansion and native MCP schema differences).
+2. Compare documented global MCPs and settings against local configs (accounting for OS home-path expansion and native MCP schema differences). Include the T3 Code Antigravity profiles, and flag empty or invalid config files as out of sync.
 3. Do **not** modify any file.
 4. Report whether everything is in sync, or list each difference per harness (missing, extra, or mismatched MCPs/settings).
 
