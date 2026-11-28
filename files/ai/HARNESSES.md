@@ -17,10 +17,6 @@ Translate each entry to the target harness's native MCP schema when applying.
     "env": {
       "OPENCODE_BROWSER_RUNTIME": "auto-update"
     }
-  },
-  "shadcn": {
-    "command": "bunx",
-    "args": ["shadcn@latest", "mcp"]
   }
 }
 ```
@@ -66,4 +62,12 @@ Translate each entry to the target harness's native MCP schema when applying.
 - **Global MCPs (standalone CLI):** `~/.gemini/config/mcp_config.json` (`mcpServers`)
 - **Settings (standalone CLI):** `~/.gemini/config/config.json`, `~/.gemini/antigravity-cli/settings.json`
 
-_No custom settings yet._
+```json
+{
+  "plugins": {
+    "swarm": {
+      "enabled": true
+    }
+  }
+}
+```
