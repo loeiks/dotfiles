@@ -10,6 +10,8 @@
     "manager": "bun --bun run main.js",
     "update": "bun run update:globals && bun run update:pkgs",
     "update:globals": "scripts/install-bun-globals.sh",
-    "update:pkgs": "bun scripts/update-pkgs.js"
+    "update:pkgs": "bun scripts/update-pkgs.js",
+    "harness:apply": "opencode run -m opencode-go/glm-5.3-flash --archived --auto \"Read .agents/skills/sync-harnesses/SKILL.md and run it in apply mode: apply all documented global MCPs and settings from files/ai/HARNESSES.md to this machine's harnesses, overriding conflicting values.\"",
+    "harness:pull": "opencode run -m opencode-go/glm-5.3-flash --archived --auto \"Read .agents/skills/sync-harnesses/SKILL.md and run it in pull mode: inspect this machine's global harness configs and update files/ai/HARNESSES.md with any missing or changed settings and MCPs.\""
   }
 }

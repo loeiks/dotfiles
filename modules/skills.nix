@@ -7,7 +7,8 @@
 let
   repoDir = "${config.home.homeDirectory}/dotfiles";
 
-  # Add new skill names here as they're added.
+  # Global skills to link into every agent's home skills dir.
+  # Repo-only skills (e.g. sync-harnesses) stay in .agents/skills/ without being listed here.
   skillNames = [
     "handoff"
     "teach"
@@ -18,6 +19,7 @@ let
   destDirs = [
     ".claude/skills"
     ".agents/skills"
+    ".gemini/config/skills"
   ];
 
   # Per-skill out-of-store symlinks. Every skill under each destDir points at

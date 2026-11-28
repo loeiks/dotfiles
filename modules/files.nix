@@ -23,11 +23,11 @@ in
     ".ssh/id_ed25519.pub".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/files/general/id_ed25519.pub";
 
-    # OpenCode and Claude settings (plugins, mcps etc.)
-    ".config/opencode/opencode.jsonc".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/files/ai/opencode.jsonc";
-    ".claude/settings.json".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/files/ai/claude-settings.json";
+    # T3 Code settings
+    ".t3/userdata/settings.json" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/files/ai/t3-settings.json";
+      force = true;
+    };
 
     # bun global package.json (trustedDependencies so postinstall scripts run, e.g. @opencode/cli)
     ".bun/install/global/package.json".source =

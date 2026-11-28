@@ -1,0 +1,69 @@
+---
+name: sync-harnesses
+description: Sync global AI harness settings and MCP servers between dotfiles/files/ai/HARNESSES.md and local harness config files (Claude Code, OpenCode, Antigravity) across Linux/WSL, macOS, and Windows.
+---
+
+# sync-harnesses
+
+Keep global AI harness settings and global MCP servers in sync between `files/ai/HARNESSES.md` (in `~/dotfiles`) and this machine's local harness config files.
+
+Only manage **global** settings and **global** MCP servers. Ignore project-scoped configs, caches, session history, and runtime state.
+
+## Harness Config Locations
+
+| Harness | Linux / WSL & macOS | Windows | Notes |
+| --- | --- | --- | --- |
+| **Claude Code** | `~/.claude/settings.json` (settings)<br>`~/.claude.json` (`mcpServers`) | `%USERPROFILE%\.claude\settings.json`<br>`%USERPROFILE%\.claude.json` | In `~/.claude.json`, only touch top-level `mcpServers`. Never touch `projects`, auth, or other state. |
+| **OpenCode** | `~/.config/opencode/opencode.jsonc` | `%USERPROFILE%\.config\opencode\opencode.jsonc` | Schema: `https://opencode.ai/config.json`. Holds both settings and `mcp.servers`. |
+| **Antigravity** | `~/.gemini/config/mcp_config.json` (`mcpServers`)<br>`~/.gemini/config/config.json`<br>`~/.gemini/antigravity-cli/settings.json` | `%USERPROFILE%\.gemini\config\mcp_config.json`<br>`%USERPROFILE%\.gemini\config\config.json`<br>`%USERPROFILE%\.gemini\antigravity-cli\settings.json` | Standalone CLI paths. T3 Code isolates Antigravity's `GEMINI_HOME` under `~/.t3/userdata/providers/antigravity/<hash>/`; do not touch T3's isolated profile unless explicitly asked. |
+
+## Documentation Format (`files/ai/HARNESSES.md`)
+
+Keep `HARNESSES.md` clean, readable, and consistent across updates:
+
+- **Structure:** Keep `## Global MCP Servers` first, followed by one `## <Harness>` section per harness (`Claude Code`, `OpenCode`, `Antigravity`).
+- **Global MCPs:** Keep all global MCPs in the single canonical JSON block under `## Global MCP Servers` (`command`/`args`/`env` for local, `url`/`headers` for remote). Do not duplicate `mcp` / `mcpServers` inside per-harness sections, and do not add per-MCP subheadings or `Harnesses:` tags.
+- **Notes:** Add a one-line bullet below the MCP JSON block only when a server needs a prerequisite/binary or a harness-specific option (e.g. OpenCode's `pool: true`).
+- **What to include:** Only intentional global settings and global MCPs. If a harness has no custom settings yet, leave `_No custom settings yet._`.
+- **What to exclude:** Harness defaults/boilerplate (e.g. `disabled: false`, `protocol: "auto"`), project-scoped configs, caches, session history, telemetry/device IDs, and all secrets/credentials.
+
+## MCP Schema Mapping
+
+Every server under **Global MCP Servers** in `HARNESSES.md` applies to **all** installed harnesses. Map the canonical MCP object to each harness's native format:
+
+- **OpenCode (`mcp.servers.<name>`):** local servers use `"type": "local"`, `"command": [cmd, ...args]`, and `"environment"` (not `"env"`); remote servers use `"type": "remote"` and `"url"`. Refer to `https://opencode.ai/config.json` if unsure.
+- **Claude Code (`~/.claude.json` -> `mcpServers.<name>`):** local servers use `"type": "stdio"`, `"command"`, `"args"`, `"env"`; remote servers use `"type": "http"` (or `"sse"`) and `"url"`.
+- **Antigravity (`~/.gemini/config/mcp_config.json` -> `mcpServers.<name>`):** standard `"command"`, `"args"`, `"env"` (or `"url"` / `"serverUrl"` for remote).
+
+## Rules
+
+1. **Never save secrets:** Never write API keys, OAuth tokens, passwords, or auth headers into `HARNESSES.md`. Replace any secret value with `${ENV_VAR}` and note it in the summary.
+2. **Portable paths:** Always store home-relative paths as `~` in `HARNESSES.md`. On `apply`, expand `~` to the current OS home directory (`/home/<user>`, `/Users/<user>`, or `C:\Users\<user>`) wherever an absolute path is expected.
+3. **Minimal surgical edits:** Only add, update, or remove the specific keys that changed. Never wipe unrelated state (especially in `~/.claude.json`) or rewrite unchanged sections of `HARNESSES.md`.
+4. **Skip uninstalled harnesses:** If a harness is not installed and has no config directory on this machine, skip it and mention it in the summary.
+5. **Validate & never auto-commit:** Ensure edited JSON/JSONC files remain valid. Never run `git commit` or `git push`.
+
+## Modes
+
+### `apply` (repo -> harnesses)
+
+1. Read `files/ai/HARNESSES.md`.
+2. Detect the current OS and home directory.
+3. For each installed harness:
+   - Sync its global MCP map to match **Global MCP Servers** exactly (add missing, update changed, remove global MCPs not listed in `HARNESSES.md`).
+   - Apply all documented settings for that harness, overriding conflicting values while preserving unrelated keys.
+4. Note any missing local binary/prerequisite referenced by an MCP (e.g. `~/.bun/bin/browse`) and summarize what changed.
+
+### `pull` (harnesses -> repo)
+
+1. Read the global config files for each installed harness.
+2. Normalize the current OS home directory back to `~`.
+3. Update `files/ai/HARNESSES.md` with any added, changed, or removed global MCPs and settings:
+   - If a global MCP was added or updated in one harness (e.g. via a 3rd-party installer), capture it in **Global MCP Servers** and note if other harnesses don't have it yet.
+   - Only remove an MCP from `HARNESSES.md` if it is absent from all installed harnesses.
+   - Record any necessary harness-specific option or prerequisite as a short note under the JSON block.
+4. Summarize what changed in `files/ai/HARNESSES.md`.
+
+### Ad-hoc requests (direct add / remove / edit)
+
+When the user directly asks to add, update, or remove a global MCP or harness setting, update **both** `files/ai/HARNESSES.md` and the affected local harness config file(s) in the same turn.
