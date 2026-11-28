@@ -64,6 +64,13 @@ Every server under **Global MCP Servers** in `HARNESSES.md` applies to **all** i
    - Record any necessary harness-specific option or prerequisite as a short note under the JSON block.
 4. Summarize what changed in `files/ai/HARNESSES.md`.
 
+### `check` (dry-run / read-only)
+
+1. Read `files/ai/HARNESSES.md` and the local global config files for each installed harness.
+2. Compare documented global MCPs and settings against local configs (accounting for OS home-path expansion and native MCP schema differences).
+3. Do **not** modify any file.
+4. Report whether everything is in sync, or list each difference per harness (missing, extra, or mismatched MCPs/settings).
+
 ### Ad-hoc requests (direct add / remove / edit)
 
 When the user directly asks to add, update, or remove a global MCP or harness setting, update **both** `files/ai/HARNESSES.md` and the affected local harness config file(s) in the same turn.
