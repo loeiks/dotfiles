@@ -2,20 +2,6 @@
   "enableArtifact": false,
   "enabledPlugins": {},
   "extraKnownMarketplaces": {},
-  "modelSettings": {
-    "claude-sonnet-5": {
-      "effortLevel": "low"
-    },
-    "claude-opus-5": {
-      "effortLevel": "low"
-    },
-    "claude-fable-5-1": {
-      "effortLevel": "low"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "low"
-    }
-  },
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true
 }

@@ -8,6 +8,7 @@
   "dependencies": {
     "@anthropic-ai/claude-code": "^2.1.332",
     "@fission-ai/openspec": "^2.2.0",
+    "@opencode/browse": "^0.1.5",
     "@opencode/cli": "^2.4.2",
     "skills": "^1.9.1",
     "wrangler": "^4.169.0"

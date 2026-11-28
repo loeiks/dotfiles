@@ -27,11 +27,11 @@ let
     lib.concatMap (
       destDir:
       map (skillName: {
-          name = "${destDir}/${skillName}";
-          value = {
-            source = config.lib.file.mkOutOfStoreSymlink "${repoDir}/.agents/skills/${skillName}";
-            force = true;
-          };
+        name = "${destDir}/${skillName}";
+        value = {
+          source = config.lib.file.mkOutOfStoreSymlink "${repoDir}/.agents/skills/${skillName}";
+          force = true;
+        };
       }) skillNames
     ) destDirs
   );

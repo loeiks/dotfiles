@@ -29,7 +29,7 @@ hmswitch() {
   bash "$HOME/dotfiles/scripts/switch.sh" --update
 }
 
-portskills() {
+mapskills() {
   local target="${1:?Usage: portskills <target>}"
   local source=".agents/skills"
   local dest=".$target/skills"

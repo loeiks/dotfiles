@@ -6,3 +6,4 @@
 @fission-ai/openspec@latest
 wrangler@latest
 skills@latest
+@opencode/browse@latest

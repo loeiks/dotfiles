@@ -5,11 +5,16 @@
 }:
 
 let
-isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
-# Vendor CLIs pinned in pkgs/ (see pkgs/default.nix); skip any not built for this platform.
-localPkgs = lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform) (
-  lib.attrValues (import ../pkgs { inherit lib; inherit (pkgs) callPackage; })
-);
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  # Vendor CLIs pinned in pkgs/ (see pkgs/default.nix); skip any not built for this platform.
+  localPkgs = lib.filter (lib.meta.availableOn pkgs.stdenv.hostPlatform) (
+    lib.attrValues (
+      import ../pkgs {
+        inherit lib;
+        inherit (pkgs) callPackage;
+      }
+    )
+  );
 in
 
 {
@@ -26,7 +31,11 @@ in
     pkgs.fzf
     pkgs.ollama
     pkgs.ookla-speedtest
-  ] ++ localPkgs ++ lib.optionals (!isDarwin) [
+    pkgs.nil
+    pkgs.nixfmt
+  ]
+  ++ localPkgs
+  ++ lib.optionals (!isDarwin) [
     pkgs.btop
     pkgs.xclip
     pkgs.wsl2-ssh-agent
