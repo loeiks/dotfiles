@@ -66,7 +66,7 @@ Every server under **Global MCP Servers** in `HARNESSES.md` applies to **all** i
 
 ### `pull` (harnesses -> repo)
 
-1. Read the global config files for each installed harness.
+1. Read the global config files for each installed harness (including `~/.t3/userdata/providers/antigravity/*/config/` for Antigravity, ignoring `auth` and state keys).
 2. Normalize the current OS home directory back to `~`.
 3. Update `files/ai/HARNESSES.md` with any added, changed, or removed global MCPs and settings:
    - If a global MCP was added or updated in one harness (e.g. via a 3rd-party installer), capture it in **Global MCP Servers** and note if other harnesses don't have it yet.
