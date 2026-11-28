@@ -14,7 +14,7 @@ Only manage **global** settings and **global** MCP servers. Ignore project-scope
 | Harness | Linux / WSL & macOS | Windows | Notes |
 | --- | --- | --- | --- |
 | **Claude Code** | `~/.claude/settings.json` (settings)<br>`~/.claude.json` (`mcpServers`) | `%USERPROFILE%\.claude\settings.json`<br>`%USERPROFILE%\.claude.json` | In `~/.claude.json`, only touch top-level `mcpServers`. Never touch `projects`, auth, or other state. |
-| **OpenCode** | `~/.config/opencode/opencode.jsonc` | `%USERPROFILE%\.config\opencode\opencode.jsonc` | Schema: `https://opencode.ai/config.json`. Holds both settings and `mcp.servers`. |
+| **OpenCode** | `~/.config/opencode/opencode.jsonc` (core & MCPs)<br>`~/.config/opencode/cli.json` (CLI/TUI settings) | `%USERPROFILE%\.config\opencode\opencode.jsonc`<br>`%USERPROFILE%\.config\opencode\cli.json` | Schemas: `https://opencode.ai/config.json` and `https://opencode.ai/v2/cli.json`. Ignore `~/.local/state/opencode/` (recent models, prompt history, tabs). |
 | **Antigravity** | `~/.gemini/config/mcp_config.json` (`mcpServers`)<br>`~/.gemini/config/config.json`<br>`~/.gemini/antigravity-cli/settings.json` | `%USERPROFILE%\.gemini\config\mcp_config.json`<br>`%USERPROFILE%\.gemini\config\config.json`<br>`%USERPROFILE%\.gemini\antigravity-cli\settings.json` | Standalone CLI paths. T3 Code isolates Antigravity's `GEMINI_HOME` under `~/.t3/userdata/providers/antigravity/<hash>/`; do not touch T3's isolated profile unless explicitly asked. |
 
 ## Documentation Format (`files/ai/HARNESSES.md`)

@@ -33,15 +33,28 @@ Translate each entry to the target harness's native MCP schema when applying.
   "enableArtifact": false,
   "enabledPlugins": {},
   "extraKnownMarketplaces": {},
+  "spinnerTipsEnabled": false,
+  "promptSuggestionEnabled": false,
+  "autoCompactEnabled": false,
+  "remoteControlAtStartup": false,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    }
+  }
 }
 ```
 
 ## OpenCode
 
-- **Config:** `~/.config/opencode/opencode.jsonc`
-- **Schema:** `https://opencode.ai/config.json`
+- **Core & MCPs:** `~/.config/opencode/opencode.jsonc` (schema: `https://opencode.ai/config.json`)
+- **CLI/TUI settings:** `~/.config/opencode/cli.json` (schema: `https://opencode.ai/v2/cli.json`)
+
+`~/.config/opencode/opencode.jsonc`:
 
 ```jsonc
 {
@@ -57,6 +70,24 @@ Translate each entry to the target harness's native MCP schema when applying.
 }
 ```
 
+`~/.config/opencode/cli.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "session": {
+    "thinking": "show"
+  },
+  "tabs": {
+    "mode": "auto"
+  },
+  "attention": {
+    "sound": true,
+    "volume": 0.4
+  }
+}
+```
+
 ## Antigravity
 
 - **Global MCPs (standalone CLI):** `~/.gemini/config/mcp_config.json` (`mcpServers`)
@@ -69,5 +100,16 @@ Translate each entry to the target harness's native MCP schema when applying.
       "enabled": true
     }
   }
+}
+```
+
+`~/.gemini/antigravity-cli/settings.json`:
+
+```json
+{
+  "enableTerminalSandbox": true,
+  "trustedWorkspaces": [
+    "~/dotfiles"
+  ]
 }
 ```
