@@ -9,8 +9,8 @@
     "@anthropic-ai/claude-code": "^2.1.332",
     "@fission-ai/openspec": "^2.2.0",
     "@opencode/browse": "^0.1.5",
-    "@opencode/cli": "^2.4.2",
+    "@opencode/cli": "^2.4.3",
     "skills": "^1.9.1",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.169.1"
   }
 }
