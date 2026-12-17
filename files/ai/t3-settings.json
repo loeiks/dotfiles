@@ -44,7 +44,9 @@
     "model": "claude-opus-5-5"
   },
   "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
   "enableDeviceSupport": true,
+  "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
   "textGenerationModelSelection": {
     "instanceId": "opencode",

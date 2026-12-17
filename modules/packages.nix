@@ -33,6 +33,7 @@ in
     pkgs.ookla-speedtest
     pkgs.nil
     pkgs.nixfmt
+		pkgs.awscli2
   ]
   ++ localPkgs
   ++ lib.optionals (!isDarwin) [

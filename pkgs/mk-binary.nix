@@ -9,10 +9,15 @@
 #     pname = "foo";
 #     sources = lib.importJSON ./sources.json;  # { version; systems.<system> = { url; hash; }; }
 #     archive = true;                          # false if the artifact *is* the binary
+#     tree = false;                            # true if the binaries need the rest of the archive
 #     binaries.foo = "path/in/archive/foo";    # $out/bin name -> file in the artifact
 #     env.FOO_DISABLE_AUTO_UPDATE = "1";       # baked into a wrapper
 #     meta = { ... };
 #   }
+#
+# With `tree = true` the whole archive goes to $out/lib/<pname> and $out/bin gets
+# symlinks into it. Its files are left unpatched, so they use the host's loader:
+# needed for apps that dlopen host GPU drivers (libcuda), but won't run on NixOS.
 {
   lib,
   stdenv,
@@ -26,6 +31,7 @@
   pname,
   sources,
   archive ? true,
+  tree ? false,
   binaries ? { ${pname} = pname; },
   env ? { },
   meta ? { },
@@ -56,19 +62,34 @@ stdenv.mkDerivation {
     ++ lib.optional (env != { }) makeWrapper
     # Point dynamically linked binaries at Nix's glibc so they also run on
     # NixOS (static binaries are left untouched).
-    ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
+    ++ lib.optional (stdenv.hostPlatform.isLinux && !tree) autoPatchelfHook;
 
   dontConfigure = true;
   dontBuild = true;
   # Stripping can break vendor signatures and embedded payloads.
   dontStrip = true;
+  dontPatchELF = tree;
 
   installPhase = ''
     runHook preInstall
+    ${lib.optionalString tree ''
+      mkdir -p "$out/bin" "$out/lib/${pname}"
+      cp -a . "$out/lib/${pname}/"
+      rm -f "$out/lib/${pname}/env-vars" # written by stdenv, not upstream
+    ''}
     ${lib.concatStrings (
-      lib.mapAttrsToList (name: file: ''
-        install -Dm755 ${lib.escapeShellArg file} "$out/bin/"${lib.escapeShellArg name}
-      '') binaries
+      lib.mapAttrsToList (
+        name: file:
+        if tree then
+          ''
+            test -x "$out/lib/${pname}/"${lib.escapeShellArg file}
+            ln -s "$out/lib/${pname}/"${lib.escapeShellArg file} "$out/bin/"${lib.escapeShellArg name}
+          ''
+        else
+          ''
+            install -Dm755 ${lib.escapeShellArg file} "$out/bin/"${lib.escapeShellArg name}
+          ''
+      ) binaries
     )}
     runHook postInstall
   '';

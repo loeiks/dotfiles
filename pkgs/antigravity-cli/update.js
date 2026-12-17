@@ -7,14 +7,13 @@ const PLATFORMS = {
   "aarch64-darwin": "darwin_arm64",
 };
 
-export default async function ({ fetchJSON, sri }) {
-  const systems = {};
+export default async function ({ fetchJSON, mapSystems }) {
   const versions = new Set();
-  for (const [system, platform] of Object.entries(PLATFORMS)) {
+  const systems = await mapSystems(PLATFORMS, async (platform) => {
     const m = await fetchJSON(`${BASE}/${platform}.json`);
     versions.add(m.version);
-    systems[system] = { url: m.url, hash: sri("sha512", m.sha512) };
-  }
+    return { url: m.url, algo: "sha512", hex: m.sha512 };
+  });
   if (versions.size !== 1) throw new Error(`manifests disagree on version: ${[...versions]}`);
   return { version: [...versions][0], systems };
 }

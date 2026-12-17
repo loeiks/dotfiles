@@ -1,0 +1,17 @@
+{
+  "version": "0.2.33",
+  "systems": {
+    "x86_64-linux": {
+      "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.33/strata-control-0.1.83-linux-x86_64.tar.gz",
+      "hash": "sha256-Eo/vhPPPjqM1Ez+Tt6r0SIJRSuXhzQ5NuNwURZuowt0="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.33/strata-control-0.1.83-linux-aarch64.tar.gz",
+      "hash": "sha256-A/r+NoZ9kFopnjX4E2ffyyotC8DJIDOkTC1uhXaJSa4="
+    },
+    "aarch64-darwin": {
+      "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.33/strata-control-0.1.83-macos-arm64.tar.gz",
+      "hash": "sha256-nIBl+niY6T8sDbJ3BSid80OJYZcpvAunHygqjaxbNNw="
+    }
+  }
+}

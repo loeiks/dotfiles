@@ -6,11 +6,11 @@
     "workerd"
   ],
   "dependencies": {
-    "@anthropic-ai/claude-code": "^2.1.337",
-    "@fission-ai/openspec": "^2.3.0",
-    "@opencode/browse": "^0.3.1",
-    "@opencode/cli": "^2.4.5",
-    "skills": "^1.10.1",
-    "wrangler": "^4.171.0"
+    "@anthropic-ai/claude-code": "^2.1.352",
+    "@fission-ai/openspec": "^2.4.1",
+    "@opencode/browse": "^0.4.0",
+    "@opencode/cli": "^2.6.1",
+    "skills": "^1.11.0",
+    "wrangler": "^4.175.0"
   }
 }
